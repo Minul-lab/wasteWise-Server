@@ -1,5 +1,6 @@
 import express from 'express';
 import cors from 'cors';
+import categoryRouter from './modules/category/category.route.js';
 
 const app = express();
 
@@ -10,4 +11,7 @@ app.get('/api/health', (req, res) => {
   res.status(200).json({ status: 'ok' });
 });
 
+app.use('/api/v1/categories', categoryRouter);
+
 export default app;
+
