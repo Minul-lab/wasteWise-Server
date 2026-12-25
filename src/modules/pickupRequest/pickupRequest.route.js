@@ -36,6 +36,26 @@ router.get(
 
 // Customer and Admin can view individual requests.
 // Ownership is enforced in the service.
+
+// Operator endpoints
+router.get(
+  "/assigned",
+  requireRole("operator"),
+  pickupRequestController.getAssignedPickupRequests,
+);
+
+router.patch(
+  "/:id/schedule",
+  requireRole("operator"),
+  pickupRequestController.schedulePickup,
+);
+
+router.patch(
+  "/:id/collect",
+  requireRole("operator"),
+  pickupRequestController.recordCollection,
+);
+
 router.get(
   "/:id",
   requireRole("customer", "admin"),

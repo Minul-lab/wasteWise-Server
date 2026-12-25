@@ -16,6 +16,7 @@ const wasteItemSchema = new mongoose.Schema({
   categoryName: { type: String, required: true, trim: true },
   estimatedWeightKg: { type: Number, required: true, min: Number.MIN_VALUE },
   unitPrice: { type: Number, required: true, min: 0 },
+  actualWeightKg: { type: Number, min: 0, validate: Number.isFinite },
 }, { _id: false });
 
 const pickupRequestSchema = new mongoose.Schema({
@@ -38,6 +39,12 @@ const pickupRequestSchema = new mongoose.Schema({
   status: { type: String, enum: pickupRequestStatuses, default: "REQUESTED", index: true },
   assignedOperatorId: { type: String, index: true },
   rejectionReason: { type: String, trim: true },
+  confirmedPickupDate: { type: Date },
+  confirmedTimeSlot: { type: String, trim: true },
+  collectedAt: { type: Date },
+  collectionProofImageUrl: { type: String, trim: true },
+  collectionNotes: { type: String, trim: true },
+  finalFee: { type: Number, min: 0, validate: Number.isFinite },
   paymentStatus: {
     type: String,
     enum: ["UNPAID", "PENDING", "PAID", "FAILED"],
@@ -47,4 +54,5 @@ const pickupRequestSchema = new mongoose.Schema({
 }, { timestamps: true });
 
 export default mongoose.model("PickupRequest", pickupRequestSchema);
+
 

@@ -102,3 +102,52 @@ export async function assignPickupOperator(req, res) {
     return respondWithError(res, error);
   }
 }
+
+export async function getAssignedPickupRequests(req, res) {
+  try {
+    return res.json(
+      await pickupRequestService.getAssignedPickupRequests(
+        req.user.id,
+        req.query.status,
+      ),
+    );
+  } catch (error) {
+    return respondWithError(res, error);
+  }
+}
+
+export async function schedulePickup(req, res) {
+  try {
+    const request = await pickupRequestService.schedulePickup(
+      req.params.id,
+      req.user.id,
+      req.body,
+    );
+
+    return res.json(request);
+  } catch (error) {
+    return respondWithError(res, error);
+  }
+}
+
+export async function recordCollection(req, res) {
+  try {
+    const {
+      collectedItems,
+      collectionProofImageUrl = "",
+      collectionNotes = "",
+    } = req.body;
+
+    const request = await pickupRequestService.recordCollection(
+      req.params.id,
+      req.user.id,
+      collectedItems,
+      collectionProofImageUrl,
+      collectionNotes,
+    );
+
+    return res.json(request);
+  } catch (error) {
+    return respondWithError(res, error);
+  }
+}
