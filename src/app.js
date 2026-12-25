@@ -4,7 +4,7 @@ import categoryRouter from './modules/category/category.route.js';
 import serviceAreaRouter from './modules/serviceArea/serviceArea.route.js';
 import { authenticate } from "./middlewares/auth.middleware.js";
 import pickupRequestRouter from "./modules/pickupRequest/pickupRequest.route.js";
-
+import recyclingRouter from "./modules/recycling/recycling.route.js";
 const app = express();
 app.get("/api/protected-test", authenticate, (req, res) => {
   res.status(200).json({
@@ -23,6 +23,7 @@ app.get('/api/health', (req, res) => {
 app.use('/api/v1/categories', categoryRouter);
 app.use('/api/service-areas', serviceAreaRouter);
 app.use("/api/pickup-requests", pickupRequestRouter);
+app.use("/api/recycling", recyclingRouter);
 export default app;
 
 
