@@ -40,6 +40,7 @@ export async function authenticate(req, res, next) {
     req.user = {
       id: payload.id || payload.sub,
       email: payload.email,
+      role: payload.role || "customer",
       sub: payload.sub,
     };
 
