@@ -37,6 +37,7 @@ const pickupRequestSchema = new mongoose.Schema({
   additionalInstructions: { type: String, trim: true, default: "" },
   status: { type: String, enum: pickupRequestStatuses, default: "REQUESTED", index: true },
   assignedOperatorId: { type: String, index: true },
+  rejectionReason: { type: String, trim: true },
   paymentStatus: {
     type: String,
     enum: ["UNPAID", "PENDING", "PAID", "FAILED"],
@@ -46,3 +47,4 @@ const pickupRequestSchema = new mongoose.Schema({
 }, { timestamps: true });
 
 export default mongoose.model("PickupRequest", pickupRequestSchema);
+
