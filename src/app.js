@@ -1,6 +1,7 @@
 import express from 'express';
 import cors from 'cors';
 import categoryRouter from './modules/category/category.route.js';
+import serviceAreaRouter from './modules/serviceArea/serviceArea.route.js';
 import { authenticate } from "./middlewares/auth.middleware.js";
 
 const app = express();
@@ -19,6 +20,8 @@ app.get('/api/health', (req, res) => {
 });
 
 app.use('/api/v1/categories', categoryRouter);
+app.use('/api/service-areas', serviceAreaRouter);
 
 export default app;
+
 
